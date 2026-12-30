@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captain's Collective admin</title>
+<meta name="claude:search" content="Admin panel for a riding club website: sign in, then add, edit and delete group rides in the ride calendar, upload and arrange gallery photos, and edit the motto, about text, stats and social links. Dark background with gold and orange, tabs for rides, photos and site text.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo-sm.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="admin">
+<header>
+  <nav aria-label="Admin">
+    <a class="brand" href="../index.html"><img src="../img/logo-sm.webp" alt="" width="40" height="40">Admin</a>
+    <a class="btn ghost small" href="../index.html">View site</a>
+    <button class="btn small" id="outBtn" hidden>Sign out</button>
+  </nav>
+</header>
+
+<main>
+  <p class="notice" id="demoNote" hidden>Demo mode: changes are saved only in this browser. Once the site is connected to its database, everything saved here shows on the live site for everyone.</p>
+
+  <section class="login" id="login" hidden>
+    <img class="badge" src="../img/logo.webp" alt="" width="110" height="110">
+    <h1>Crew sign in</h1>
+    <p style="color:var(--muted)">For the captain and marshals who keep the site up to date.</p>
+    <form id="loginForm">
+      <label>Email<input id="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" id="loginBtn">Sign in</button>
+      <p id="loginErr" style="color:var(--danger);font-size:14px" hidden></p>
+    </form>
+    <button class="btn" id="demoBtn" hidden style="margin-top:18px;width:100%">Open the demo admin</button>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-rides" aria-selected="true" aria-controls="p-rides">Rides</button>
+      <button role="tab" id="t-photos" aria-selected="false" aria-controls="p-photos">Photos</button>
+      <button role="tab" id="t-text" aria-selected="false" aria-controls="p-text">Site text</button>
+    </div>
+
+    <!-- RIDES -->
+    <div id="p-rides" role="tabpanel">
+      <form class="panel" id="rideForm">
+        <h2 id="rideFormTitle">Add a ride</h2>
+        <input type="hidden" id="r-id">
+        <div class="fields">
+          <label class="full">Ride name<input id="r-title" required placeholder="Sunday breakfast run"></label>
+          <label>Date<input id="r-date" type="date" required></label>
+          <label>Start time<input id="r-time" type="time"></label>
+          <label>Level<select id="r-level"><option>Easy</option><option>Moderate</option><option>Long haul</option></select></label>
+          <label>Distance (km)<input id="r-km" type="number" min="0" inputmode="numeric"></label>
+          <label class="full">Route or destination<input id="r-route" placeholder="Hyderabad to the destination"></label>
+          <label class="full">Meeting point<input id="r-meet" placeholder="Where riders gather"></label>
+        </div>
+        <div class="row-btns">
+          <button class="btn" type="submit" id="rideSave">Add ride</button>
+          <button class="btn ghost" type="button" id="rideCancel" hidden>Cancel editing</button>
+        </div>
+      </form>
+      <div class="panel">
+        <h2>Ride calendar</h2>
+        <div class="items" id="rideList"></div>
+      </div>
+    </div>
+
+    <!-- PHOTOS -->
+    <div id="p-photos" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>Add photos</h2>
+        <label class="drop" id="drop" for="files">
+          <strong style="color:var(--gold-2)">Choose photos or drop them here</strong>
+          <span>JPG, PNG or WebP. Several at once is fine.</span>
+          <input id="files" type="file" accept="image/*" multiple hidden>
+        </label>
+        <p id="upMsg" class="sample" hidden></p>
+      </div>
+      <div class="panel">
+        <h2>Gallery</h2>
+        <p class="sample" style="margin:-6px 0 14px">Photos show on the site in this order. Wide and tall make a photo take two spaces.</p>
+        <div class="thumbs" id="photoList"></div>
+      </div>
+    </div>
+
+    <!-- SITE TEXT -->
+    <form id="p-text" role="tabpanel" class="panel" hidden>
+      <h2>Site text</h2>
+      <div class="fields">
+        <label class="full">Motto (the big headline; the last word shows in gold)<input id="s-motto"></label>
+        <label class="full">Line under the headline<input id="s-tagline"></label>
+        <label class="full">About the collective<textarea id="s-about" rows="5"></textarea></label>
+        <label>Instagram followers<input id="s-stat_followers" placeholder="1,700+"></label>
+        <label>Riders on a ride<input id="s-stat_riders" placeholder="20+"></label>
+        <label class="full">Instagram link<input id="s-instagram" type="url" placeholder="https://www.instagram.com/…"></label>
+        <label class="full">WhatsApp channel link (leave empty to hide)<input id="s-whatsapp" type="url" placeholder="https://whatsapp.com/channel/…"></label>
+      </div>
+      <div class="row-btns"><button class="btn" type="submit" id="textSave">Save text</button></div>
+    </form>
+
+    <p style="margin-top:20px" id="resetWrap" hidden><button class="btn danger small" id="resetBtn">Reset the demo</button></p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captain's Collective</title>
+<meta name="claude:search" content="Website for a motorcycle riding community: a rev-up gauge intro, then a full-screen sunset road scene with riders heading to the horizon under a huge condensed headline, numbered sections for who the crew is, a live countdown to the next ride with ride chips, the crew's values, a sliding photo gallery and how to join, plus an admin panel for rides, photos and text. Cream and black with gold and sunset orange. Like a bike club or riding crew homepage.">
+<meta name="description" content="Captain's Collective: a Hyderabad riding community. Ride calendar, photo gallery and how to join.">
+<link rel="icon" href="img/logo-sm.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")}catch(e){}</script>
+</head>
+<body>
+
+<!-- intro: a rev-up gauge, shown once per visit -->
+<div id="intro" hidden aria-hidden="true">
+  <span class="skip">Tap to skip</span>
+  <div>
+    <div class="gauge">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#f7d77e"/><stop offset=".7" stop-color="#e8621c"/><stop offset="1" stop-color="#d22b1c"/></linearGradient></defs>
+        <path d="M86 314 A160 160 0 1 1 314 314" fill="none" stroke="#2a2420" stroke-width="16" stroke-linecap="round"/>
+        <path class="arc" d="M86 314 A160 160 0 1 1 314 314" fill="none" stroke="url(#arcg)" stroke-width="16" stroke-linecap="round"/>
+        <g id="ticks" stroke="#cdbfa8" stroke-width="3"></g>
+        <g id="nums" fill="#e9dcc6" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="22" font-weight="700" text-anchor="middle"></g>
+        <g class="needle"><path d="M200 200 L200 52" stroke="#e8621c" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="200" r="9" fill="#e8621c"/></g>
+      </svg>
+      <div class="hub"><img src="img/logo.webp" alt=""></div>
+    </div>
+    <div class="t"><b>Captain's Collective</b><span>Roads beyond routine</span><div class="gear" id="gear">First gear</div></div>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <!-- LOGO: replace img/logo-sm.webp and img/logo.webp to change the logo -->
+  <a class="brand" href="#home"><img src="img/logo-sm.webp" alt="" width="42" height="42">Captain's Collective</a>
+  <nav class="pill" aria-label="Main">
+    <a href="#about">Who we are</a><a href="#rides">Next ride</a><a href="#values">What we stand for</a><a href="#gallery">Gallery</a><a href="#join">Join</a>
+  </nav>
+  <a class="btn ig" href="https://www.instagram.com/captains.collective/">Ride with us</a>
+  <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <button class="x" id="menuClose" aria-label="Close menu">×</button>
+  <a href="#about">Who we are</a><a href="#rides">Next ride</a><a href="#values">What we stand for</a><a href="#gallery">Gallery</a><a href="#join">Join</a>
+</nav>
+
+<nav class="rail" aria-label="On this page">
+  <a href="#home"><span>Home</span></a><a href="#about"><span>Who we are</span></a><a href="#rides"><span>Next ride</span></a><a href="#values"><span>What we stand for</span></a><a href="#gallery"><span>Gallery</span></a><a href="#join"><span>Join</span></a>
+</nav>
+
+<main>
+<section class="hero" id="home" aria-label="Welcome">
+  <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#120d14"/><stop offset=".3" stop-color="#3a1b26"/><stop offset=".48" stop-color="#9c3a1d"/><stop offset=".56" stop-color="#e8862f"/><stop offset=".6" stop-color="#f6c063"/>
+      </linearGradient>
+      <radialGradient id="sunglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset=".25" stop-color="#ffc85a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b45"/><stop offset="1" stop-color="#b9583a"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d1f2c"/><stop offset="1" stop-color="#5e2a26"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1117"/><stop offset="1" stop-color="#0d0a0c"/></linearGradient>
+      <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a25"/><stop offset=".25" stop-color="#1d1716"/><stop offset="1" stop-color="#0b0a0b"/></linearGradient>
+      <radialGradient id="tl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
+      <g id="rider">
+        <ellipse cx="0" cy="62" rx="20" ry="8" fill="#000" opacity=".5"/>
+        <rect x="-9" y="22" width="18" height="40" rx="9" fill="#0a0809"/>
+        <path d="M-26 6 C-24 -14 24 -14 26 6 L22 30 L-22 30 Z" fill="#0f0c0e"/>
+        <path d="M-30 6 h12 M18 6 h12" stroke="#0f0c0e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-16 -10 C-16 -44 16 -44 16 -10 C10 -2 -10 -2 -16 -10Z" fill="#141114"/>
+        <circle cx="0" cy="-30" r="15" fill="#191518"/>
+        <path d="M-12 -34 a14 10 0 0 1 24 0" stroke="#e3aa3c" stroke-width="2" fill="none" opacity=".55"/>
+        <rect x="-12" y="30" width="24" height="6" rx="3" fill="#ff3b26"/>
+      </g>
+    </defs>
+    <rect width="1200" height="800" fill="url(#sky)"/>
+    <g class="sunray" opacity=".16" fill="#ffd98a">
+      <path d="M600 330 L560 -60 L640 -60Z"/><path d="M600 330 L900 -10 L960 40Z"/><path d="M600 330 L240 -10 L300 -60Z"/><path d="M600 330 L1220 180 L1220 260Z"/><path d="M600 330 L-20 180 L-20 260Z"/><path d="M600 330 L760 -60 L840 -40Z"/><path d="M600 330 L360 -60 L440 -60Z"/>
+    </g>
+    <circle cx="600" cy="400" r="260" fill="url(#sunglow)"/>
+    <circle cx="600" cy="420" r="64" fill="#fff0c4"/>
+    <path d="M0 440 L90 386 L170 420 L260 352 L340 404 L430 360 L520 410 L600 380 L690 414 L780 348 L870 400 L960 356 L1050 404 L1130 370 L1200 396 V800 H0Z" fill="url(#far)" opacity=".85"/>
+    <g fill="#5a2a2c" opacity=".9">
+      <rect x="160" y="420" width="30" height="40"/><rect x="196" y="404" width="22" height="56"/><rect x="224" y="426" width="40" height="34"/>
+      <g transform="translate(880 384) scale(.8)">
+        <rect x="0" y="14" width="9" height="94"/><rect x="83" y="14" width="9" height="94"/>
+        <path d="M-1 14 h11 l-5.5 -14z M82 14 h11 l-5.5 -14z"/>
+        <rect x="6" y="56" width="80" height="52"/><rect x="6" y="48" width="80" height="8"/>
+        <path d="M24 108 v-22 a22 22 0 0 1 44 0 v22z" fill="#b9583a"/>
+      </g>
+      <rect x="980" y="420" width="34" height="40"/><rect x="1020" y="408" width="20" height="52"/>
+    </g>
+    <path d="M0 500 C120 440 220 470 330 450 C430 432 520 470 600 452 C700 430 790 472 900 448 C1010 424 1110 462 1200 446 V800 H0Z" fill="url(#mid)"/>
+    <path d="M0 560 C140 520 260 540 400 512 L520 470 L680 470 L800 512 C940 540 1060 520 1200 560 V800 H0Z" fill="url(#near)"/>
+    <g fill="#0b0809">
+      <path d="M40 640 l40 -130 l40 130z"/><path d="M110 660 l34 -110 l34 110z"/><path d="M190 640 l26 -84 l26 84z"/><path d="M250 610 l20 -64 l20 64z"/>
+      <path d="M1080 640 l40 -130 l40 130z"/><path d="M1020 660 l34 -110 l34 110z"/><path d="M958 640 l26 -84 l26 84z"/><path d="M910 610 l20 -64 l20 64z"/>
+    </g>
+    <path d="M300 800 C430 660 540 540 588 468 L612 468 C660 540 770 660 900 800Z" fill="url(#asphalt)"/>
+    <path d="M300 800 C430 660 540 540 588 468 M900 800 C770 660 660 540 612 468" stroke="#e3aa3c" stroke-width="3" fill="none" opacity=".35"/>
+    <path class="dash" d="M600 800 C600 680 600 560 600 470" stroke="#f7d77e" stroke-width="5" fill="none" opacity=".85"/>
+    <g>
+      <use href="#rider" transform="translate(612 492) scale(.28)"/>
+      <use href="#rider" transform="translate(584 520) scale(.38)"/>
+      <use href="#rider" transform="translate(640 566) scale(.52)"/>
+      <use href="#rider" transform="translate(552 626) scale(.72)"/>
+      <use href="#rider" transform="translate(628 712) scale(1)"/>
+    </g>
+    <g>
+      <circle class="tail" cx="612" cy="501" r="8" fill="url(#tl)"/>
+      <circle class="tail" cx="584" cy="533" r="11" fill="url(#tl)"/>
+      <circle class="tail" cx="640" cy="584" r="15" fill="url(#tl)"/>
+      <circle class="tail" cx="552" cy="650" r="20" fill="url(#tl)"/>
+      <circle class="tail" cx="628" cy="745" r="28" fill="url(#tl)"/>
+    </g>
+  </svg>
+  <div class="inner">
+    <img class="badge rv" src="img/logo.webp" alt="Captain's Collective badge: five riders facing a mountain sunset" width="150" height="150">
+    <h1 class="rv d1" id="heroTitle"><span class="l1">Roads beyond</span><span class="l2">routine.</span></h1>
+    <p class="sub rv d2" data-k="tagline">Hyderabad's riding crew. A community, not a competition.</p>
+    <div class="btns rv d3">
+      <a class="btn" href="#rides">See the next ride <span class="ar">→</span></a>
+      <a class="btn ghost ig" href="https://www.instagram.com/captains.collective/">Follow on Instagram</a>
+    </div>
+    <a class="down" href="#about" aria-label="Scroll to who we are"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Crew words">
+  <div class="track" aria-hidden="true">
+    <span>Same roads</span><span>Different stories</span><span>One crew</span><span>Forever riders</span><span>Ride · Explore · Collect · Belong</span><span>Riders beyond destinations</span>
+    <span>Same roads</span><span>Different stories</span><span>One crew</span><span>Forever riders</span><span>Ride · Explore · Collect · Belong</span><span>Riders beyond destinations</span>
+  </div>
+</div>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="num">01</span><i></i><b>Who are we?</b></div>
+    <div class="grid">
+      <div>
+        <div class="story rv d1">
+          <h3>A Hyderabad riding crew, <em>led by a female captain.</em></h3>
+          <p data-k="about">We ride to get off the usual routes, look out for each other on the road, and welcome new riders on every ride. It's a community, not a competition.</p>
+        </div>
+        <ul class="checks rv d2">
+          <li>Group rides with marshals keeping the line together.</li>
+          <li>Breakfast runs in the city and longer weekend routes.</li>
+          <li>New riders welcome. Come on one ride and you're crew.</li>
+        </ul>
+        <div class="btns rv d3">
+          <a class="btn" href="#rides">Next ride <span class="ar">→</span></a>
+          <a class="btn line ig" href="https://www.instagram.com/captains.collective/">See us on Instagram <span class="ar">→</span></a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat rv d1"><b data-k="stat_followers">1,700+</b><div><h4>Following on Instagram</h4><p>Ride posts and meeting points go up there first.</p></div></div>
+        <div class="stat rv d2"><b data-k="stat_riders">20+</b><div><h4>Riders on a ride</h4><p>Different bikes, different stories, one line on the road.</p></div></div>
+        <div class="stat rv d3"><b>4</b><div><h4>Things we ride for</h4><p>Ride, explore, collect and belong, the four words on our badge.</p></div></div>
+      </div>
+    </div>
+    <p class="sample">Sample text in the three ticks, to be swapped for the crew's own words.</p>
+  </div>
+</section>
+
+<section class="band rides" id="rides">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow rv"><span class="num">02</span><i></i><b>When do we ride next?</b></div>
+      <h2 class="h2 rv d1">Pick a ride. <em>Roll with us.</em></h2>
+    </div>
+    <div class="panel-dark rv d2">
+      <div id="next"><div class="empty">Loading rides…</div></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band values" id="values">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow rv"><span class="num">03</span><i></i><b>What do we stand for?</b></div>
+      <h2 class="h2 rv d1">Four words. <em>One crew.</em></h2>
+      <p class="lead rv d2">They run around the rim of our badge, and they're why we keep showing up at 5 AM.</p>
+    </div>
+    <div class="cards">
+      <div class="vcard rv"><em>01</em><h3>Ride</h3><p>Group rides with a lead up front and a sweep at the back, so nobody rides alone.</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h5l3 7M12 10l2-4h3"/></svg></div>
+      <div class="vcard rv d1"><em>02</em><h3>Explore</h3><p>Roads beyond routine: new routes out of the city, from sunrise runs to weekend trips.</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+      <div class="vcard rv d2"><em>03</em><h3>Collect</h3><p>The photos, the chai stops, the people you meet. Every ride adds to the story.</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+      <div class="vcard rv d3"><em>04</em><h3>Belong</h3><p>Same roads, different stories. Come on one ride and you're part of the crew.</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+    </div>
+    <p class="sample center">Sample text on the four cards, to be swapped for the crew's own words.</p>
+  </div>
+</section>
+
+<section class="band gallery" id="gallery">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <div class="eyebrow rv"><span class="num">04</span><i></i><b>Where have we been?</b></div>
+        <h2 class="h2 rv d1">From the <em>road.</em></h2>
+      </div>
+      <div class="gnav rv d2">
+        <span class="count" id="gCount">01 / 08</span>
+        <button class="round" id="gPrev" aria-label="Previous photo">←</button>
+        <button class="round" id="gNext" aria-label="Next photo">→</button>
+      </div>
+    </div>
+    <div class="strip" id="gal"></div>
+    <p class="sample" id="galNote" style="color:#a89a86" hidden>Illustrated placeholders until ride photos are added in the admin panel.</p>
+  </div>
+</section>
+
+<div class="call">
+  <div class="callbox rv">
+    <span class="ico"><img src="img/logo-sm.webp" alt=""></span>
+    <div>
+      <small>New riders welcome</small>
+      <h3>Your seat in the line is waiting</h3>
+      <p>Follow us on Instagram, send a message, and turn up for the next ride.</p>
+    </div>
+    <a class="btn ig" href="https://www.instagram.com/captains.collective/">Ride with us <span class="ar">→</span></a>
+  </div>
+</div>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow rv"><span class="num">05</span><i></i><b>How do I join?</b></div>
+      <h2 class="h2 rv d1">Three steps <em>to the start line.</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="rv"><h4>Follow</h4><p>Follow <strong>@captains.collective</strong> on Instagram for ride posts and meeting points.</p></li>
+      <li class="rv d1"><h4>Say hello</h4><p>Send a message to say you'd like to come on the next ride.</p></li>
+      <li class="rv d2"><h4>Show up</h4><p>Be at the meeting point on time, geared up and fuelled.</p></li>
+    </ol>
+    <div class="btns">
+      <a class="btn ig" href="https://www.instagram.com/captains.collective/">@captains.collective <span class="ar">→</span></a>
+      <a class="btn line" id="waBtn" href="#join" hidden>WhatsApp channel <span class="ar">→</span></a>
+    </div>
+    <p class="sample center">Sample steps, to match how the crew takes in new riders.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:56px 28px">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#home"><img src="img/logo-sm.webp" alt="" width="42" height="42">Captain's Collective</a>
+      <p>A Hyderabad riding community. Riders beyond destinations, and a community, not a competition.</p>
+    </div>
+    <div><h4>The crew</h4><ul><li><a href="#about">Who we are</a></li><li><a href="#values">What we stand for</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+    <div><h4>Ride</h4><ul><li><a href="#rides">Next ride</a></li><li><a href="#join">How to join</a></li><li><a class="ig" href="https://www.instagram.com/captains.collective/">Instagram</a></li></ul></div>
+  </div>
+  <div class="base"><span>© Captain's Collective, Hyderabad</span><a href="admin/index.html">Crew admin</a></div>
+</footer>
+
+<dialog class="viewer" id="lb" aria-label="Photo viewer">
+  <div class="lb">
+    <div class="frame" id="lbFrame"></div>
+    <div class="bar">
+      <p id="lbCap"></p>
+      <button class="round" id="lbPrev" aria-label="Previous photo">←</button>
+      <button class="round" id="lbNext" aria-label="Next photo">→</button>
+      <button class="round" id="lbClose" aria-label="Close">×</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
