@@ -18,7 +18,7 @@
   if (motion && !seen) {
     const ticks = $("ticks"), nums = $("nums"); let t = "", n = "";
     for (let i = 0; i <= 8; i++) {
-      const a = (-125 + i * (250 / 8)) * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a);
+      const a = (-135 + i * (270 / 8)) * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a);
       t += `<line x1="${200 + s * 146}" y1="${200 + c * 146}" x2="${200 + s * 128}" y2="${200 + c * 128}"/>`;
       n += `<text x="${200 + s * 108}" y="${200 + c * 108 + 8}">${i}</text>`;
     }
@@ -110,7 +110,7 @@
     updCount();
   };
   const items = () => [...gal.children];
-  const nearest = () => { const mid = gal.scrollLeft + gal.clientWidth / 2; let best = 0, bd = Infinity; items().forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
+  const nearest = () => { if (gal.scrollLeft < 8) return 0; if (gal.scrollLeft + gal.clientWidth >= gal.scrollWidth - 8) return list.length - 1; const mid = gal.scrollLeft + gal.clientWidth / 2; let best = 0, bd = Infinity; items().forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
   const updCount = () => { $("gCount").textContent = `${two(nearest() + 1)} / ${two(list.length)}`; };
   const go = i => { const el = items()[Math.max(0, Math.min(list.length - 1, i))]; if (el) gal.scrollTo({ left: el.offsetLeft - (gal.clientWidth - el.offsetWidth) / 2, behavior: motion ? "smooth" : "auto" }); };
   $("gPrev").addEventListener("click", () => go(nearest() - 1));
